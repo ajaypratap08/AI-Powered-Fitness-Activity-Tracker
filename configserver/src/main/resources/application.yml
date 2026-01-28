@@ -1,0 +1,14 @@
+spring:
+  application:
+  name: configserver
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/config
+
+#we are telling congiguration file fetch all configuration which in classpath:/config
+server:
+  port: 8888
