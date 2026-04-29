@@ -1,30 +1,3 @@
-#spring:
-#  application:
-#    name: api-gateway
-#  cloud:
-#    gateway:
-#      routes:
-#        - id: user-service
-#          uri: lb://USER-SERVICE
-#          predicates:
-#            - Path=/api/users/**  # if the path matched the it redirect to the USER-SERVICE
-#        - id: activity-service
-#          uri: lb://ACTIVITY-SERVICE
-#          predicates:
-#            - Path=/api/activities/**  # if the path matched the it redirect to the activity-SERVICE
-#            -
-#        - id: ai-service
-#          uri: lb://AI-SERVICE
-#          predicates:
-#            - Path=/api/recommendation/**
-#
-#server:
-#  port: 8080
-#
-#eureka:
-#  client:
-#    service-url:
-#      defaultZone: http://localhost:8761/eureka/
 spring:
   application:
     name: api-gateway

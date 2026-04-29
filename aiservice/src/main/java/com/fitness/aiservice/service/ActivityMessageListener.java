@@ -14,8 +14,8 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @RequiredArgsConstructor
 public class ActivityMessageListener {
-    private final ActivityAiService aiService;
-    private final RecommendationRepo recommendationRepo;
+    private final ActivityAiService ;
+    private final RecommendationRepo recommendaiServiceationRepo;
 
     @RabbitListener(queues="activity")
     public void processActivity(Activity activity){

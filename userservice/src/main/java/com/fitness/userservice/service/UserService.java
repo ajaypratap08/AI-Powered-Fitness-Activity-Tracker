@@ -112,15 +112,11 @@ public class UserService {
         if (userRepo.existsByEmail(request.getEmail())) {
             User existingUser = userRepo.findByEmail(request.getEmail());
             log.info("User {} already exists.", request.getEmail());
-
-            // --- CRITICAL FIX: Update Keycloak ID if missing ---
             if (existingUser.getKeycloakId() == null && request.getKeycloakId() != null) {
                 log.info("Linking existing user {} to Keycloak ID: {}", request.getEmail(), request.getKeycloakId());
                 existingUser.setKeycloakId(request.getKeycloakId());
-                existingUser = userRepo.save(existingUser); // <--- THIS SAVE WAS MISSING
+                existingUser = userRepo.save(existingUser);
             }
-            // ---------------------------------------------------
-
             return mapToUserResponse(existingUser);
         }
 

@@ -23,10 +23,7 @@ public class ActivityController {
             return ResponseEntity.ok((ActivityResponse) activityService.trackActivity(request));
         }
 
-//    @GetMapping
-//    public ResponseEntity<List<ActivityResponse>> getUserActivities(@RequestHeader("User-ID") String userID){
-//        return ResponseEntity.ok((List<ActivityResponse>) activityService.getUserActivities(userID));
-//    }
+
 @GetMapping
 public ResponseEntity<List<ActivityResponse>> getUserActivities(
         @RequestHeader(value = "User-ID", required = false, defaultValue = "guest") String userID) {

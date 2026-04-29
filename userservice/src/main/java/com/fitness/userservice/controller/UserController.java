@@ -17,10 +17,7 @@ public class UserController {
     public ResponseEntity<UserResponse> getUserProfile(@PathVariable String userId){
         return ResponseEntity.ok(userService.getUserProfile(userId));
     }
-    @GetMapping()
-    public String check(){
-        return "Working";
-    }
+
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(@RequestBody RegisterRequest request){
         return ResponseEntity.ok(userService.register(request));
